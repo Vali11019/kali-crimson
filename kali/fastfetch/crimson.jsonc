@@ -1,0 +1,70 @@
+{
+    "logo": {
+        "type": "builtin",
+        "source": "kali",
+        "color": {
+            "1": "red",
+            "2": "red"
+        },
+        "padding": {
+            "top": 1,
+            "left": 2,
+            "right": 4
+        }
+    },
+    "display": {
+        "separator": "  ::  ",
+        "color": {
+            "keys": "red"
+        }
+    },
+    "modules": [
+        {
+            "type": "custom",
+            "format": "\u001b[1;31mCRIMSON OPERATIONS\u001b[0m"
+        },
+        "separator",
+        {
+            "type": "os",
+            "key": "SYSTEM"
+        },
+        {
+            "type": "host",
+            "key": "HOST"
+        },
+        {
+            "type": "kernel",
+            "key": "KERNEL"
+        },
+        {
+            "type": "shell",
+            "key": "SHELL"
+        },
+        {
+            "type": "localip",
+            "key": "NETWORK"
+        },
+        {
+            "type": "cpu",
+            "key": "CPU"
+        },
+        {
+            "type": "memory",
+            "key": "MEMORY"
+        },
+        {
+            "type": "disk",
+            "key": "STORAGE"
+        },
+        {
+            "type": "uptime",
+            "key": "UPTIME"
+        },
+        "separator",
+        {
+            "type": "custom",
+            "format": "PRIVATE SECURITY LAB"
+        },
+        "break"
+    ]
+}

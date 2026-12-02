@@ -1,0 +1,26 @@
+{
+  "backgroundImage": "${ASSET_PATH}",
+  "backgroundImageAlignment": "bottomRight",
+  "backgroundImageOpacity": 0.25,
+  "backgroundImageStretchMode": "uniform",
+  "bellStyle": "none",
+  "colorScheme": "Crimson Operations",
+  "commandline": "ssh ${SSH_USER}@${SSH_HOST}",
+  "cursorColor": "#DC343F",
+  "cursorShape": "filledBox",
+  "font": {
+    "face": "JetBrainsMono Nerd Font",
+    "size": 14,
+    "weight": "normal"
+  },
+  "guid": "{2c38e751-e65b-486c-b0fb-fb99766c00e0}",
+  "hidden": false,
+  "icon": "${ASSET_PATH}",
+  "name": "Student@Kali",
+  "opacity": 100,
+  "padding": "20",
+  "suppressApplicationTitle": true,
+  "tabColor": "#DC343F",
+  "tabTitle": "Student@Kali",
+  "useAcrylic": false
+}

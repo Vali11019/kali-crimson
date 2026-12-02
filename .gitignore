@@ -1,0 +1,9 @@
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.local.*
+*.bak
+.env
+.env.*
+/private/

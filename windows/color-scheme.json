@@ -1,0 +1,23 @@
+{
+  "background": "#0B0B0D",
+  "black": "#151518",
+  "blue": "#7294C7",
+  "brightBlack": "#71717A",
+  "brightBlue": "#9DBAF0",
+  "brightCyan": "#A1DDDD",
+  "brightGreen": "#A3D9A5",
+  "brightPurple": "#C8A9E9",
+  "brightRed": "#FF4757",
+  "brightWhite": "#FAFAFA",
+  "brightYellow": "#F0D18C",
+  "cursorColor": "#DC343F",
+  "cyan": "#76B7B7",
+  "foreground": "#E4E4E7",
+  "green": "#79B88A",
+  "name": "Crimson Operations",
+  "purple": "#A98BC7",
+  "red": "#DC343F",
+  "selectionBackground": "#51232B",
+  "white": "#D4D4D8",
+  "yellow": "#D9B36C"
+}
