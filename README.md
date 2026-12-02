@@ -4,6 +4,10 @@
 
 The **Student@Kali** Windows Terminal SSH profile uses the **Crimson Operations** palette, JetBrainsMono Nerd Font at 14 pt, and a crimson cursor and tab. An optional local PNG serves as both icon and watermark, aligned bottom-right with uniform scaling and 25% opacity.
 
+![Student@Kali SSH terminal with Crimson prompt and Fastfetch banner](screenshots/terminal-preview.png)
+
+The bundled preview includes an optional local icon and watermark. The source artwork is separate from the MIT-licensed theme.
+
 ## Windows
 
 Install Windows Terminal, PowerShell 7, the OpenSSH client, and JetBrainsMono Nerd Font. Run these commands in PowerShell 7 from the repository root. Replace the sample SSH destination with your login and host.
@@ -40,4 +44,4 @@ Uninstall removes the marked block and the installed theme files. It stops if it
 
 ## License and media
 
-The MIT license covers original repository code, configuration and documentation. Obtain the PNG separately and supply its path at install time. Redistribution rights for the existing PNG and captures containing it are unverified.
+The MIT license covers original repository code, configuration and documentation. Obtain the PNG separately and supply its path at install time. The MIT license does not cover the artwork visible in the preview.

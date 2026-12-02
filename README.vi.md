@@ -4,6 +4,10 @@
 
 Profile SSH **Student@Kali** trên Windows Terminal dùng bảng màu **Crimson Operations**, font JetBrainsMono Nerd Font cỡ 14 và màu đỏ Crimson cho con trỏ và tab. Có thể dùng một ảnh PNG cục bộ làm icon và watermark. Watermark căn góc dưới bên phải, co giãn giữ tỷ lệ và có độ mờ 25%.
 
+![Terminal SSH Student@Kali với prompt Crimson và banner Fastfetch](screenshots/terminal-preview.png)
+
+Ảnh xem trước có icon và watermark tùy chọn. Ảnh gốc có quyền sử dụng riêng với theme theo giấy phép MIT.
+
 ## Windows
 
 Cài Windows Terminal, PowerShell 7, OpenSSH Client và JetBrainsMono Nerd Font. Chạy các lệnh bên dưới bằng PowerShell 7 tại thư mục repo. Thay tài khoản và tên máy mẫu bằng thông tin SSH của bạn.
@@ -40,4 +44,4 @@ Lệnh gỡ xóa khối đánh dấu và các file theme đã cài. Script dừn
 
 ## Giấy phép và hình ảnh
 
-Giấy phép MIT áp dụng cho mã, cấu hình và tài liệu tự viết của repo. Hãy chuẩn bị PNG riêng và truyền đường dẫn khi cài. Chưa xác minh quyền phân phối lại PNG hiện có và ảnh chụp có chứa PNG đó.
+Giấy phép MIT áp dụng cho mã, cấu hình và tài liệu tự viết của repo. Hãy chuẩn bị PNG riêng và truyền đường dẫn khi cài. Giấy phép MIT không áp dụng cho hình minh họa xuất hiện trong ảnh xem trước.
