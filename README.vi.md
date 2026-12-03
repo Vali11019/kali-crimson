@@ -2,46 +2,121 @@
 
 [English](README.md)
 
-Profile SSH **Student@Kali** trên Windows Terminal dùng bảng màu **Crimson Operations**, font JetBrainsMono Nerd Font cỡ 14 và màu đỏ Crimson cho con trỏ và tab. Có thể dùng một ảnh PNG cục bộ làm icon và watermark. Watermark căn góc dưới bên phải, co giãn giữ tỷ lệ và có độ mờ 25%.
+Theme terminal tông Crimson gồm hai phiên bản dùng chung prompt Zsh và banner Fastfetch.
 
-![Terminal SSH Student@Kali với prompt Crimson và banner Fastfetch](screenshots/terminal-preview.png)
+## Windows SSH Edition
 
-Ảnh xem trước có icon và watermark tùy chọn. Ảnh gốc có quyền sử dụng riêng với theme theo giấy phép MIT.
+Profile **Student@Kali** dùng Windows Terminal, bảng màu **Crimson Operations**, JetBrainsMono Nerd Font cỡ 14, con trỏ và tab màu Crimson. PNG cục bộ tùy chọn làm icon và watermark ở góc dưới bên phải, giữ tỷ lệ và độ mờ 25%.
 
-## Windows
+![Windows SSH Edition](screenshots/terminal-preview.png)
 
-Cài Windows Terminal, PowerShell 7, OpenSSH Client và JetBrainsMono Nerd Font. Chạy các lệnh bên dưới bằng PowerShell 7 tại thư mục repo. Thay tài khoản và tên máy mẫu bằng thông tin SSH của bạn.
+Cài Windows Terminal, PowerShell 7, OpenSSH Client và JetBrainsMono Nerd Font. Chạy từ thư mục repo bằng PowerShell 7, thay tài khoản và host mẫu:
 
 ```powershell
 ./scripts/install-windows.ps1 -SshUser student -SshHost kali.example -AssetPath './kali-red-sticker-empty.png'
 ```
 
-Bỏ `-AssetPath` nếu muốn dùng profile không có ảnh. Khởi động lại Windows Terminal rồi mở **Student@Kali** từ menu thả xuống. Script cài một fragment JSON cho tài khoản hiện tại và dừng nếu phát hiện mục trùng trong các file cấu hình Terminal tiêu chuẩn. Nếu đã có profile gốc, bạn có thể tiếp tục sử dụng profile đó. Thêm `-WhatIf` để xem trước thao tác cài hoặc gỡ.
+Chuẩn bị PNG riêng; bỏ `-AssetPath` nếu không dùng ảnh. Khởi động lại Terminal rồi chọn **Student@Kali**. Script tạo JSON fragment cho tài khoản hiện tại và dừng nếu phát hiện profile hoặc bảng màu trùng trong các file cấu hình tiêu chuẩn. Có thể giữ profile thủ công đang hoạt động; xử lý mục trùng trước khi dùng installer. Thêm `-WhatIf` để xem trước thao tác cài hoặc gỡ.
+
+Trên máy Kali nhận SSH, cài Zsh, Python 3 và Fastfetch; dùng Zsh làm shell tương tác rồi chạy từ repo:
+
+```bash
+python3 scripts/kali-crimson.py install
+# Gỡ theme shell trên máy Kali:
+python3 scripts/kali-crimson.py uninstall
+```
+
+Helper shell hiện có sao lưu file khởi động bên cạnh file gốc, cài theme vào `~/.local/share/kali-crimson` và dừng nếu file theme đã bị chỉnh sửa. Dùng `--zshrc '/duong/dan/tuy chon/.zshrc'` cho cả hai lệnh nếu cần; mặc định hỗ trợ `ZDOTDIR`. Sao lưu và bỏ block Crimson thủ công cũ trước khi chuyển sang installer. Kết nối SSH lại để thấy banner.
+
+Gỡ fragment Windows bằng lệnh riêng:
 
 ```powershell
 ./scripts/uninstall-windows.ps1
 ```
 
-Nếu Terminal đã lưu tùy chỉnh riêng cho profile từ fragment, bạn có thể quản lý chúng trong giao diện Settings. [Tài liệu về JSON fragment của Windows Terminal](https://learn.microsoft.com/en-us/windows/terminal/json-fragment-extensions)
+Nếu Terminal giữ các tùy chỉnh profile riêng, quản lý chúng trong Settings. Xem [tài liệu JSON fragment](https://learn.microsoft.com/en-us/windows/terminal/json-fragment-extensions).
 
-## Kali
+## Kali Linux Native Edition
 
-Trên Kali, cài Zsh, Python 3 và Fastfetch rồi chạy lệnh sau từ thư mục repo bằng tài khoản thường. Phiên SSH cần dùng Zsh làm shell tương tác.
+Môi trường tham chiếu: Kali Rolling, XFCE 4.20, QTerminal 2.4.0, QTermWidget 6 và Zsh. Native dùng bảng màu **Kali-Crimson**, nền `#0D0D0D`, JetBrainsMono Nerd Font Mono cỡ 11, độ trong suốt 5% và lề 12px. Không cài ảnh nền terminal; hình nền desktop có thể hiện qua lớp trong suốt.
 
-```bash
-python3 scripts/kali-crimson.py install
-```
+![Kali Native Edition; đã che dòng mạng](screenshots/kali-native-preview.png)
 
-Script thêm một khối nạp theme có đánh dấu vào file khởi động Zsh và tạo bản sao lưu cạnh file đó. Prompt và cấu hình Fastfetch được đặt trong `~/.local/share/kali-crimson`. Nếu đã cài Crimson thủ công, bạn có thể tiếp tục dùng cấu hình hiện có. Để chuyển sang bản cài bằng script, hãy sao lưu file khởi động rồi bỏ khối Crimson cũ.
+### Yêu cầu và cài đặt
 
-Kết nối lại qua SSH để thấy prompt và banner. Fastfetch dùng logo Kali tích hợp. Dòng `NETWORK` hiển thị thông tin mạng thực tế, nên hãy che dòng đó và các chi tiết nhận diện máy khi chia sẻ ảnh chụp.
+Chạy bằng tài khoản desktop thường, không chạy toàn bộ script bằng root hoặc sudo. Đóng **tất cả cửa sổ QTerminal**, dùng terminal khác hoặc TTY để tránh QTerminal ghi đè cấu hình khi thoát.
 
 ```bash
-python3 scripts/kali-crimson.py uninstall
+sudo apt update
+sudo apt install python3 zsh fastfetch qterminal fontconfig curl unzip procps
+git clone https://github.com/phantanlongzzz/kali-crimson.git
+cd kali-crimson
+bash scripts/install-linux.sh
 ```
 
-Lệnh gỡ xóa khối đánh dấu và các file theme đã cài. Script dừng nếu phát hiện các file theme đã được chỉnh sửa. Nếu Zsh dùng file khởi động ở vị trí khác, thêm `--zshrc /duong/dan/.zshrc` vào cả hai lệnh.
+Nếu đã có repo, dùng bản hiện tại thay vì clone lại. Script kiểm tra dependency và thư mục dữ liệu QTermWidget 6, tải font Mono còn thiếu từ bản Nerd Fonts v3.4.0 cố định trên GitHub vào thư mục font người dùng rồi làm mới cache. Chỉ cần Internet khi thiếu font. Script cài bảng màu vào `$XDG_DATA_HOME/qterminal/color-schemes` (mặc định `~/.local/share`) và gộp tám thiết lập giao diện trong file mẫu vào cấu hình QTerminal. Không cài desktop hay dịch vụ nền, không sửa file hệ thống; chỉ các lệnh cài gói nêu trên cần sudo.
 
-## Giấy phép và hình ảnh
+Prompt và Fastfetch nằm ở `~/.local/share/kali-crimson`. Script thêm đúng một block source có đánh dấu vào `.zshrc`, giữ nội dung khác. Hỗ trợ `ZDOTDIR` và `--zshrc '/duong/dan co khoang trang/.zshrc'`. QTerminal dùng `$XDG_CONFIG_HOME/qterminal.org/qterminal.ini` (mặc định `~/.config`). Các biến XDG phải là đường dẫn tuyệt đối; dùng cùng môi trường khi gỡ. Script từ chối đường dẫn được quản lý qua symlink.
 
-Giấy phép MIT áp dụng cho mã, cấu hình và tài liệu tự viết của repo. Hãy chuẩn bị PNG riêng và truyền đường dẫn khi cài. Giấy phép MIT không áp dụng cho hình minh họa xuất hiện trong ảnh xem trước.
+Bản sao lưu riêng tư nằm tại `$XDG_STATE_HOME/kali-crimson/native.json` (mặc định `~/.local/state`). Journal lưu nội dung gốc và giá trị đã cài trước khi sửa, cho phép chạy lại sau gián đoạn và không ghi đè backup khi cài lại. Giữ journal cho đến khi gỡ xong. Nếu đang dùng helper shell, gỡ bằng helper trước khi chuyển sang Native; không dùng hai installer để quản lý cùng theme.
+
+Mở QTerminal và chạy `zsh`. Muốn đặt Zsh làm login shell, chạy `chsh -s "$(command -v zsh)"`, đăng xuất rồi đăng nhập lại. Script không tự đổi login shell. Bật compositor của XFCE để có độ trong suốt.
+
+### Gỡ cài đặt
+
+Đóng QTerminal, dùng cùng tài khoản và các biến XDG lúc cài:
+
+```bash
+bash scripts/uninstall-linux.sh
+```
+
+File còn nguyên như bản cài sẽ được phục hồi từ backup. Nếu đã sửa sau khi cài, script chỉ phục hồi các khóa Crimson chưa thay đổi và xóa đúng block Zsh của nó, giữ các chỉnh sửa khác. File theme đã chỉnh sửa được giữ lại để kiểm tra. Khi có xung đột, backup được giữ; chạy gỡ nhiều lần vẫn an toàn. Thiếu backup thì thông báo và không đoán để xóa. Không gỡ font hay dependency, kể cả font do script tải; có thể còn thư mục rỗng.
+
+Nếu backup còn lại chặn lần cài mới, đối chiếu bản gốc trong journal với file hiện tại, xử lý file được quản lý đã chỉnh sửa, rồi lưu trữ journal ra ngoài vị trí đang dùng trước khi cài mới. Không xóa backup trước khi lấy lại dữ liệu cần thiết.
+
+## Tính năng
+
+- Tự nhận SSH/LOCAL, đồng hồ bên phải, mã thoát khác 0 và prompt riêng cho root.
+- Màu Crimson, logo Kali tích hợp của Fastfetch, một banner cho mỗi môi trường shell kế thừa.
+- Cài theo tài khoản người dùng, block Zsh có đánh dấu và phục hồi thận trọng.
+- Fragment Windows độc lập với thiết lập QTerminal Native.
+
+## Khắc phục sự cố và giới hạn tương thích
+
+- **Lỗi ký tự:** chọn đúng tên font của từng phiên bản, chạy `fc-cache -f` trên Linux rồi mở lại terminal.
+- **Cấu hình mất sau khi cài:** đóng toàn bộ QTerminal trước khi cài/gỡ để tránh trạng thái trong bộ nhớ ghi đè file.
+- **Prompt bị thay hoặc banner lặp:** kiểm tra plugin prompt chạy sau Crimson và các lệnh Fastfetch/Crimson thủ công cũ trong `.zshrc`. Giữ một block source. Shell con kế thừa biến chặn banner; mở terminal mới để xem lại.
+- **Không trong suốt:** bật compositor XFCE; driver, môi trường đồ họa và cấu hình compositor có thể ảnh hưởng kết quả.
+- **Không thấy thư mục scheme:** installer chỉ nhắm QTermWidget 6. QTermWidget 5, bản build khác, gói sandbox, terminal khác và desktop khác cần chỉnh thủ công; không tự chuyển sang thư mục Qt cũ.
+- **Thiếu backup hoặc file bị sửa:** giữ journal để xử lý thủ công; không dùng lệnh xóa diện rộng. Đóng QTerminal trước khi phục hồi backup.
+- **Fastfetch báo lỗi:** dùng gói Kali Rolling mới; module có thể khác trên distro khác. NETWORK hiển thị địa chỉ thật; che địa chỉ mạng và thông tin nhận diện trước khi chia sẻ ảnh.
+
+Cấu hình xuất từ VM đã được kiểm tra trực quan trên môi trường tham chiếu. Installer tích hợp vẫn cần các bài kiểm tra VMware trong [VALIDATION.md](VALIDATION.md); kiểm tra tĩnh trên Windows không phải kiểm thử cài Linux. Windows cần PowerShell 7 và Windows Terminal hỗ trợ JSON fragment. Prompt cần Zsh; không cấu hình Bash, Fish, GNOME Terminal hay Konsole. Prompt root có tác dụng khi root chủ động source theme; installer không sửa cấu hình root.
+
+## Cấu trúc repo
+
+```text
+kali/
+  crimson.zsh
+  fastfetch/crimson.jsonc
+  qterminal/Kali-Crimson.colorscheme
+  qterminal/qterminal.ini
+scripts/
+  kali-crimson.py
+  install-windows.ps1
+  uninstall-windows.ps1
+  install-linux.sh
+  uninstall-linux.sh
+screenshots/
+  terminal-preview.png
+  kali-native-preview.png
+windows/
+  color-scheme.json
+  profile.json
+```
+
+Các bản xuất VM và archive tạm được giữ cục bộ nhưng bị Git bỏ qua, không dùng cho bản phát hành. Cấu hình phân phối chính thức nằm trong `kali/`.
+
+## Giấy phép và ghi nhận
+
+[MIT](LICENSE) áp dụng cho mã, cấu hình và tài liệu tự viết. [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) và [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) có giấy phép riêng (JetBrains Mono: SIL Open Font License 1.1); font được tải riêng ngoài repo. [Fastfetch](https://github.com/fastfetch-cli/fastfetch) cung cấp logo Kali tích hợp. [QTerminal](https://github.com/lxqt/qterminal) và [QTermWidget](https://github.com/lxqt/qtermwidget) là dependency có giấy phép riêng. Tên và logo Kali thuộc chủ sở hữu tương ứng. PNG Windows được cung cấp riêng; MIT không áp dụng cho hình minh họa trong ảnh xem trước hay wallpaper desktop Native.

@@ -2,8 +2,13 @@
 *.jpg
 *.jpeg
 *.webp
+!screenshots/*.png
 *.local.*
 *.bak
 .env
 .env.*
 /private/
+# Original VM exports retained locally; excluded from release archives.
+/linux/
+/kali-crimson-native.tar.gz
+__pycache__/
