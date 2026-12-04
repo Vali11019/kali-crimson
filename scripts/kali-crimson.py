@@ -16,8 +16,11 @@ import tempfile
 
 BUNDLE = Path(__file__).resolve().parent.parent / "kali"
 FILES = ("crimson.zsh", "fastfetch/crimson.jsonc")
-# The original, tracked SSH prompt is safe to upgrade/remove with this helper.
-LEGACY_PROMPT_SHA256 = "43d9064f83a4acdbdaf7a8aa15f83e668313c3b4439c29f0789e01f87a0a743a"
+# Earlier tracked prompt versions that the SSH helper can replace or remove.
+LEGACY_PROMPT_SHA256 = {
+    "43d9064f83a4acdbdaf7a8aa15f83e668313c3b4439c29f0789e01f87a0a743a",  # SSH-only
+    "dfbfe2a879de650c0aef23a80211e1bd6e7c1fe0149e7f485337e9fb30c2da8a",  # Unified
+}
 BEGIN = b"# >>> kali-crimson >>>"
 END = b"# <<< kali-crimson <<<"
 BLOCK = (
@@ -77,7 +80,11 @@ def run(action, zshrc):
     files = [(target / name, (BUNDLE / name).read_bytes()) for name in FILES]
     for path, expected in files:
         current = read_regular(path)
-        known_legacy = path.name == "crimson.zsh" and current is not None and hashlib.sha256(current).hexdigest() == LEGACY_PROMPT_SHA256
+        known_legacy = (
+            path.name == FILES[0]
+            and current is not None
+            and hashlib.sha256(current).hexdigest() in LEGACY_PROMPT_SHA256
+        )
         if current is not None and current != expected and not known_legacy:
             raise RuntimeError(f"Local changes in {path}. Back up the file and resolve the conflict first.")
 
@@ -211,15 +218,35 @@ def native(action, zshrc, scheme_dir):
         # This persistent, private journal is also the backup. Keep it on partial failure.
         atomic_write(state_path, (json.dumps(state, indent=2) + "\n").encode())
         print(f"Backup: {state_path}")
+    prompt = target / FILES[0]
+    prompt_record = state["files"].get(str(prompt))
+    if action == "install" and prompt_record is not None and "previous" not in prompt_record:
+        installed = base64.b64decode(prompt_record["installed"])
+        expected = (BUNDLE / FILES[0]).read_bytes()
+        if installed != expected and hashlib.sha256(installed).hexdigest() in LEGACY_PROMPT_SHA256:
+            safe(prompt)
+            before = prompt_record["before"]
+            before = None if before is None else base64.b64decode(before)
+            if read_regular(prompt) not in (before, installed):
+                raise RuntimeError(f"Changed since backup: {prompt}. Uninstall or resolve the conflict first.")
+            # Record both versions before replacing the prompt so retry and removal
+            # can handle an interruption on either side of the file write.
+            prompt_record["previous"] = prompt_record["installed"]
+            prompt_record["installed"] = base64.b64encode(expected).decode("ascii")
+            atomic_write(state_path, (json.dumps(state, indent=2) + "\n").encode())
+
     conflicts = []
     for name, record in state["files"].items():
         path = Path(name)
         safe(path)
         before = None if record["before"] is None else base64.b64decode(record["before"])
         installed = base64.b64decode(record["installed"])
+        managed = [installed]
+        if name == str(prompt) and "previous" in record:
+            managed.append(base64.b64decode(record["previous"]))
         current = read_regular(path)
         if action == "install":
-            if current not in (before, installed):
+            if current != before and current not in managed:
                 raise RuntimeError(f"Changed since backup: {path}. Uninstall or resolve the conflict first.")
             if current != installed:
                 atomic_write(path, installed)
@@ -227,7 +254,7 @@ def native(action, zshrc, scheme_dir):
             continue
         if current == before:
             continue
-        if current == installed:
+        if current in managed:
             if before is None:
                 path.unlink()
             else:
@@ -253,6 +280,9 @@ def native(action, zshrc, scheme_dir):
             state_path.unlink()
             print("Native settings restored. Fonts and dependencies retained.")
     else:
+        if prompt_record is not None and "previous" in prompt_record:
+            del prompt_record["previous"]
+            atomic_write(state_path, (json.dumps(state, indent=2) + "\n").encode())
         print("Native settings installed. Close QTerminal before reinstalling or uninstalling.")
 
 

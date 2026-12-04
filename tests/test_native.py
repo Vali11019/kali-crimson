@@ -1,9 +1,12 @@
 """Filesystem recovery tests; these do not claim a Linux desktop install test."""
+import base64
 import contextlib
 import importlib.util
 import io
+import json
 import os
 from pathlib import Path
+import shutil
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -11,6 +14,9 @@ from unittest.mock import patch
 spec = importlib.util.spec_from_file_location("crimson", Path(__file__).parents[1] / "scripts/kali-crimson.py")
 crimson = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(crimson)
+
+FIXTURES = Path(__file__).parent / "fixtures"
+UNIFIED_PROMPT = (FIXTURES / "unified-crimson.zsh").read_bytes()
 
 
 class NativeRecovery(unittest.TestCase):
@@ -90,6 +96,67 @@ class NativeRecovery(unittest.TestCase):
         self.run_native("uninstall")
         self.assertEqual(self.config.read_bytes(), self.original)
 
+    def install_unified_prompt(self):
+        old_bundle = self.home / "previous bundle"
+        shutil.copytree(crimson.BUNDLE, old_bundle, dirs_exist_ok=True)
+        (old_bundle / "crimson.zsh").write_bytes(UNIFIED_PROMPT)
+        with patch.object(crimson, "BUNDLE", old_bundle):
+            self.run_native("install")
+        return self.home / ".local/share/kali-crimson/crimson.zsh"
+
+    def test_native_prompt_upgrade_preserves_original_backups(self):
+        original_zshrc = self.zshrc.read_bytes()
+        theme = self.install_unified_prompt()
+        self.run_native("install")
+        self.assertEqual(theme.read_bytes(), (crimson.BUNDLE / "crimson.zsh").read_bytes())
+        self.assertEqual(self.zshrc.read_bytes().count(crimson.BLOCK), 1)
+        record = json.loads(self.journal.read_bytes())["files"][str(theme)]
+        self.assertIsNone(record["before"])
+        self.assertNotIn("previous", record)
+        self.assertEqual(base64.b64decode(record["installed"]), theme.read_bytes())
+        self.run_native("uninstall")
+        self.assertFalse(theme.exists())
+        self.assertFalse(self.journal.exists())
+        self.assertEqual(self.config.read_bytes(), self.original)
+        self.assertEqual(self.zshrc.read_bytes(), original_zshrc)
+
+    def test_interrupted_native_prompt_upgrade_can_retry_or_uninstall(self):
+        writer = crimson.atomic_write
+        for after_prompt_write in (False, True):
+            for action in ("install", "uninstall"):
+                with self.subTest(after_prompt_write=after_prompt_write, action=action):
+                    theme = self.install_unified_prompt()
+
+                    def interrupted(path, data):
+                        if path != theme or after_prompt_write:
+                            writer(path, data)
+                        if path == theme:
+                            raise OSError("simulated interrupted prompt upgrade")
+
+                    with patch.object(crimson, "atomic_write", side_effect=interrupted):
+                        with self.assertRaises(OSError):
+                            self.run_native("install")
+                    self.run_native(action)
+                    if action == "install":
+                        self.assertEqual(theme.read_bytes(), (crimson.BUNDLE / "crimson.zsh").read_bytes())
+                        self.run_native("uninstall")
+                    self.assertFalse(theme.exists())
+                    self.assertFalse(self.journal.exists())
+                    self.assertEqual(self.config.read_bytes(), self.original)
+                    # Native removal leaves directories. Reset the fixture for the next case.
+                    (theme.parent / "fastfetch").rmdir()
+                    theme.parent.rmdir()
+
+    def test_native_upgrade_rejects_locally_edited_prompt(self):
+        theme = self.install_unified_prompt()
+        edited = UNIFIED_PROMPT + b"# local edit\n"
+        theme.write_bytes(edited)
+        saved = self.journal.read_bytes()
+        with self.assertRaisesRegex(RuntimeError, "Changed since backup"):
+            self.run_native("install")
+        self.assertEqual(theme.read_bytes(), edited)
+        self.assertEqual(self.journal.read_bytes(), saved)
+
     def test_missing_backup_changes_nothing(self):
         self.run_native("uninstall")
         self.assertEqual(self.config.read_bytes(), self.original)
@@ -149,6 +216,23 @@ class NativeRecovery(unittest.TestCase):
             crimson.run("install", self.zshrc)
         crimson.run("uninstall", self.zshrc)
         self.assertEqual(self.zshrc.read_bytes(), original)
+
+    def test_shell_only_helper_upgrades_or_removes_previous_prompts(self):
+        original = self.zshrc.read_bytes()
+        theme = self.home / ".local/share/kali-crimson/crimson.zsh"
+        with patch.object(crimson.subprocess, "run"):
+            for fixture in ("ssh-crimson.zsh", "unified-crimson.zsh"):
+                for action in ("install", "uninstall"):
+                    with self.subTest(fixture=fixture, action=action):
+                        crimson.run("install", self.zshrc)
+                        theme.write_bytes((FIXTURES / fixture).read_bytes())
+                        crimson.run(action, self.zshrc)
+                        if action == "install":
+                            self.assertEqual(theme.read_bytes(), (crimson.BUNDLE / "crimson.zsh").read_bytes())
+                            self.assertEqual(self.zshrc.read_bytes().count(crimson.BLOCK), 1)
+                            crimson.run("uninstall", self.zshrc)
+                        self.assertFalse(theme.exists())
+                        self.assertEqual(self.zshrc.read_bytes(), original)
 
 
 if __name__ == "__main__":

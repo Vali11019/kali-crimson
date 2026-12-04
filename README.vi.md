@@ -4,6 +4,17 @@
 
 Theme terminal tông Crimson gồm hai phiên bản dùng chung prompt Zsh và banner Fastfetch.
 
+Cả hai phiên bản dùng **Crimson Ghost** làm prompt mặc định:
+
+```text
+kali@kali :: ~
+❯❯
+```
+
+Bên phải hiển thị `● SSH` hoặc `● LOCAL` cùng đồng hồ 24 giờ (`HH:MM:SS`).
+`EXIT:<mã>` chỉ hiện khi mã thoát khác 0 và biến mất sau lệnh thành công.
+Tài khoản root dùng `❯#`. Các ảnh bên dưới hiển thị prompt cũ.
+
 ## Windows SSH Edition
 
 Profile **Student@Kali** dùng Windows Terminal, bảng màu **Crimson Operations**, JetBrainsMono Nerd Font cỡ 14, con trỏ và tab màu Crimson. PNG cục bộ tùy chọn làm icon và watermark ở góc dưới bên phải, giữ tỷ lệ và độ mờ 25%.
@@ -49,7 +60,7 @@ Chạy bằng tài khoản desktop thường, không chạy toàn bộ script b�
 ```bash
 sudo apt update
 sudo apt install python3 zsh fastfetch qterminal fontconfig curl unzip procps
-git clone https://github.com/phantanlongzzz/kali-crimson.git
+git clone https://github.com/Vali11019/kali-crimson
 cd kali-crimson
 bash scripts/install-linux.sh
 ```
@@ -76,7 +87,7 @@ Nếu backup còn lại chặn lần cài mới, đối chiếu bản gốc tron
 
 ## Tính năng
 
-- Tự nhận SSH/LOCAL, đồng hồ bên phải, mã thoát khác 0 và prompt riêng cho root.
+- Crimson Ghost xác định loại phiên khi Zsh khởi động và hiển thị đúng cả khi tắt `PROMPT_SUBST`.
 - Màu Crimson, logo Kali tích hợp của Fastfetch, một banner cho mỗi môi trường shell kế thừa.
 - Cài theo tài khoản người dùng, block Zsh có đánh dấu và phục hồi thận trọng.
 - Fragment Windows độc lập với thiết lập QTerminal Native.
@@ -91,7 +102,9 @@ Nếu backup còn lại chặn lần cài mới, đối chiếu bản gốc tron
 - **Thiếu backup hoặc file bị sửa:** giữ journal để xử lý thủ công; không dùng lệnh xóa diện rộng. Đóng QTerminal trước khi phục hồi backup.
 - **Fastfetch báo lỗi:** dùng gói Kali Rolling mới; module có thể khác trên distro khác. NETWORK hiển thị địa chỉ thật; che địa chỉ mạng và thông tin nhận diện trước khi chia sẻ ảnh.
 
-Cấu hình xuất từ VM đã được kiểm tra trực quan trên môi trường tham chiếu. Installer tích hợp vẫn cần các bài kiểm tra VMware trong [VALIDATION.md](VALIDATION.md); kiểm tra tĩnh trên Windows không phải kiểm thử cài Linux. Windows cần PowerShell 7 và Windows Terminal hỗ trợ JSON fragment. Prompt cần Zsh; không cấu hình Bash, Fish, GNOME Terminal hay Konsole. Prompt root có tác dụng khi root chủ động source theme; installer không sửa cấu hình root.
+Để nâng cấp bản đã cài, chạy lại lệnh cài đặt của phiên bản đang dùng. Installer nhận diện prompt cũ đi kèm và bảo vệ các file đã sửa. Bản Native giữ thiết lập gốc trong journal phục hồi.
+
+Xem [VALIDATION.md](VALIDATION.md) để biết các bài kiểm tra đã chạy và các bước VMware còn lại. Windows cần PowerShell 7 và Windows Terminal hỗ trợ JSON fragment. Prompt cần Zsh. Prompt root có tác dụng khi root chủ động source theme; installer không sửa cấu hình root.
 
 ## Cấu trúc repo
 

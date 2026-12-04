@@ -4,6 +4,17 @@
 
 A Crimson terminal theme with two editions sharing a Zsh prompt and Fastfetch banner.
 
+Both editions use **Crimson Ghost** by default:
+
+```text
+kali@kali :: ~
+❯❯
+```
+
+The right prompt displays `● SSH` or `● LOCAL` and a 24-hour clock (`HH:MM:SS`).
+It shows `EXIT:<code>` after a failed command and clears it after a successful one.
+Root uses `❯#`. The screenshots below show the previous prompt.
+
 ## Windows SSH Edition
 
 **Student@Kali** uses Windows Terminal, the **Crimson Operations** palette, JetBrainsMono Nerd Font at 14 pt, and a crimson cursor and tab. An optional local PNG serves as icon and bottom-right watermark with uniform scaling and 25% opacity.
@@ -49,7 +60,7 @@ Run as your normal desktop user, never as root or with `sudo bash`. Close **all 
 ```bash
 sudo apt update
 sudo apt install python3 zsh fastfetch qterminal fontconfig curl unzip procps
-git clone https://github.com/phantanlongzzz/kali-crimson.git
+git clone https://github.com/Vali11019/kali-crimson
 cd kali-crimson
 bash scripts/install-linux.sh
 ```
@@ -76,7 +87,7 @@ If a retained backup blocks reinstallation after removal, compare its originals 
 
 ## Features
 
-- Unified SSH/LOCAL indicator, right-side clock, nonzero exit status, root-specific prompt.
+- Crimson Ghost uses Zsh prompt escapes and resolves the session label at startup, so it works with `PROMPT_SUBST` disabled.
 - Original Crimson palette, built-in Kali Fastfetch logo and one banner per inherited shell environment.
 - Per-user installation, marked Zsh integration and conservative restoration.
 - Windows fragment installation remains independent of Native QTerminal settings.
@@ -91,7 +102,9 @@ If a retained backup blocks reinstallation after removal, compare its originals 
 - **Backup missing/edited files:** retain the journal and resolve conflicts manually. Do not run broad deletion commands. Close the terminal before restoring a backup.
 - **Fastfetch errors:** use a current Kali Rolling package; module support can differ on other distributions. The NETWORK module displays live addresses: redact network and identifying system details before sharing screenshots.
 
-The VM exports were visually tested in the reference environment. The integrated installer still requires the VMware checks in [VALIDATION.md](VALIDATION.md); Windows-host static checks are not Linux installation tests. Windows requires PowerShell 7 and Windows Terminal JSON fragment support. Zsh is required for the prompt; Bash, Fish, GNOME Terminal and Konsole are not configured. Root styling applies when root explicitly sources the theme; the installers never modify root's configuration.
+To upgrade an existing managed installation, rerun the install command for your edition. The installers recognize the previous bundled prompts and protect locally edited files. Native retains the original settings in its recovery journal.
+
+See [VALIDATION.md](VALIDATION.md) for completed checks and remaining VMware tests. Windows requires PowerShell 7 and Windows Terminal JSON fragment support. The prompt requires Zsh. Root styling applies when root explicitly sources the theme; the installers never modify root's configuration.
 
 ## Repository structure
 

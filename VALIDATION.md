@@ -3,7 +3,31 @@
 Release candidate: **0.2.0 (unreleased)**. No commits, tags, pushes or release
 publication were performed during integration.
 
-## Automated and static validation
+## Crimson Ghost validation
+
+The maintainer manually verified the prompt in Windows SSH and Kali Native
+QTerminal, including session detection, the clock, `EXIT:1`, `EXIT:130` and
+clearing the status after a successful command. The existing screenshots show
+the previous prompt.
+
+The Windows host passed all 16 Python filesystem tests, Bash syntax checks for
+both Linux entry points, Python AST parsing, Windows PowerShell parser checks,
+JSON/JSONC and INI parsing, local Markdown link checks, LF checks and
+`git diff --check`. The installer tests use temporary directories and mock
+Linux UID checks and the SSH helper's Zsh invocation.
+
+Upgrade fixtures cover both earlier prompt fingerprints in the SSH helper and
+the previous Unified prompt in Native. The Native cases check original backup
+restoration, local prompt edit protection and retry or removal when interrupted
+before or after replacing the prompt.
+
+Live root rendering, `zsh -n` and end-to-end installer upgrade and recovery on
+Kali remain outstanding. To check the root indicator, source the candidate
+prompt in a clean interactive root Zsh with `PROMPT_SUBST` disabled and verify
+`❯#` on line two. The root installer rejection covered by the Python suite
+exercises a separate code path.
+
+## Earlier Native integration checks
 
 Executed on Windows with Python 3.14.4 and Git Bash:
 
@@ -44,7 +68,10 @@ block are restored conservatively. Changed managed files and unresolved backups
 remain for review. No broad or recursive deletion is used by either installer.
 Fonts and packages are retained. Run only one installer/uninstaller at a time.
 
-The original SSH prompt fingerprint is recognized for upgrades and removal.
+The original SSH and Unified prompt fingerprints are recognized by the SSH helper
+for upgrades and removal. The Native installer records both prompt versions
+in its existing journal during a managed prompt upgrade and retains the
+original restoration data.
 Windows Terminal configuration remains independent. The Linux entry points reject
 root, require QTerminal to be closed and detect a QTermWidget 6 system data directory
 before installing into QTerminal's per-user XDG scheme namespace. The exported
@@ -61,8 +88,7 @@ does not automatically discover a per-user `qtermwidget6` directory. References:
 [QTermWidget path helper](https://github.com/lxqt/qtermwidget/blob/2.3.0/lib/tools.cpp).
 These source checks verify conventions, not the installed VM binaries.
 
-Both Linux scripts have Git index mode 100755. Only these two files were staged
-to record executable bits on Windows; the rest of the changes remain unstaged.
+Both Linux scripts have Git index mode 100755.
 
 ## Remaining manual VMware tests
 
@@ -72,9 +98,7 @@ to record executable bits on Windows; the rest of the changes remain unstaged.
    Confirm `fc-match 'JetBrainsMono Nerd Font Mono'`, upstream download availability,
    font licensing, and cache refresh. Network failure must stop with a clear error.
 3. Run `zsh -n kali/crimson.zsh` and use Fastfetch to parse/render its configuration.
-   Verify LOCAL and SSH labels with prompt substitution disabled, root styling,
-   `false` exit status, clock, banner guard and nested interactive shells. Ensure
-   the existing Windows SSH session still renders correctly.
+   Verify root styling, banner guard and nested interactive shells.
 4. Confirm scheme discovery and exact QTerminal appearance: font 11, background
    #0D0D0D, margin 12px, transparency 5%, no terminal image. Check XFCE compositing
    and compare against the reference screenshot.
@@ -83,23 +107,24 @@ to record executable bits on Windows; the rest of the changes remain unstaged.
 6. Preserve representative shortcuts, bookmarks, geometry and unrelated shell
    settings. Edit a non-theme setting and one managed setting after installation;
    uninstall twice and verify only unchanged managed values are restored.
-7. Interrupt installation after the journal is saved, then retry and uninstall.
-   Test no original config, an existing scheme, missing backup, edited managed
-   files, malformed INI and symlinked paths. Inspect file modes on Linux.
+7. Upgrade an installed Unified prompt to Crimson Ghost. Interrupt an upgrade
+   after the journal is saved, then retry and uninstall. Test no original config,
+   an existing scheme, missing backup, edited managed files, malformed INI and
+   symlinked paths. Inspect file modes on Linux.
 8. Confirm root invocation and open-QTerminal invocation are rejected, pre-existing
    packages/fonts survive uninstall, and no services or desktop packages appear.
 9. After approval and commit, inspect a fresh Git checkout/archive: both shell
    scripts must have mode 100755 and LF; VM exports, private data and staging
    archives must be absent. External documentation links have not been HTTP-tested.
 
-These manual tests remain outstanding. The integration has not been installed or
-visually tested by this agent in Linux or VMware.
+These installer and runtime checks remain outstanding on the reference VM.
 
 ## Reproduce host checks
 
 ```bash
 bash -n scripts/install-linux.sh
 bash -n scripts/uninstall-linux.sh
+zsh -n kali/crimson.zsh
 python3 -m unittest discover -s tests -v
 git diff --check
 ```

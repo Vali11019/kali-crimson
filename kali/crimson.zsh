@@ -12,17 +12,10 @@ if [[ -o interactive ]]; then
         CRIMSON_STATUS="LOCAL SESSION READY"
     fi
 
-    PROMPT='
-%F{red}╭─ %B KALI%b%f %F{242}//%f %F{white}%n@%m%f %F{242}─%f %F{white}%~%f
-%F{red}╰─❯%f '
+    PROMPT='%F{#FF5555}%n@%m%f %F{#555555}::%f %F{#E6E6E6}%~%f
+%F{#DC143C}❯%0(#.#.❯)%f '
 
-    RPROMPT='%(?..%F{red}EXIT:%?%f )%F{242}'"$CRIMSON_SESSION"' · %D{%H:%M:%S}%f'
-
-    if (( EUID == 0 )); then
-        PROMPT='
-%F{red}%B╭─ ROOT ACCESS // %n@%m%b%f %F{white}%~%f
-%F{red}╰─#%f '
-    fi
+    RPROMPT='%(?..%F{#FF5555}EXIT:%?%f )%F{#FF5555}● '"$CRIMSON_SESSION"'%f %F{#8B949E}%D{%H:%M:%S}%f'
 
     if [[ -z "$CRIMSON_BANNER_SHOWN" ]]; then
         export CRIMSON_BANNER_SHOWN=1
